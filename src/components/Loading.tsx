@@ -10,14 +10,33 @@ const Loading = ({ percent }: { percent: number }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
 
-  if (percent >= 100) {
-    setTimeout(() => {
+  useEffect(() => {
+    if (percent < 100 || loaded) {
+      return;
+    }
+
+    const completeTimer = setTimeout(() => {
       setLoaded(true);
-      setTimeout(() => {
-        setIsLoaded(true);
-      }, 1000);
     }, 600);
-  }
+
+    return () => {
+      clearTimeout(completeTimer);
+    };
+  }, [percent, loaded]);
+
+  useEffect(() => {
+    if (!loaded || isLoaded) {
+      return;
+    }
+
+    const revealTimer = setTimeout(() => {
+      setIsLoaded(true);
+    }, 1000);
+
+    return () => {
+      clearTimeout(revealTimer);
+    };
+  }, [loaded, isLoaded]);
 
   useEffect(() => {
     import("./utils/initialFX").then((module) => {
@@ -31,7 +50,7 @@ const Loading = ({ percent }: { percent: number }) => {
         }, 900);
       }
     });
-  }, [isLoaded]);
+  }, [isLoaded, setIsLoading]);
 
   function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
     const { currentTarget: target } = e;
@@ -46,7 +65,7 @@ const Loading = ({ percent }: { percent: number }) => {
     <>
       <div className="loading-header">
         <a href="/#" className="loader-title" data-cursor="disable">
-          Logo
+          Aaqib Abbas
         </a>
         <div className={`loaderGame ${clicked && "loader-out"}`}>
           <div className="loaderGame-container">
@@ -62,8 +81,10 @@ const Loading = ({ percent }: { percent: number }) => {
       <div className="loading-screen">
         <div className="loading-marquee">
           <Marquee>
-            <span> A Creative Developer</span> <span>A Creative Designer</span>
-            <span> A Creative Developer</span> <span>A Creative Designer</span>
+            <span> Senior SDET</span>
+            <span>QA Automation Architect</span>
+            <span> CI/CD Setup</span>
+            <span>AI-Assisted Testing</span>
           </Marquee>
         </div>
         <div
@@ -81,7 +102,7 @@ const Loading = ({ percent }: { percent: number }) => {
               <div className="loading-box"></div>
             </div>
             <div className="loading-content2">
-              <span>Welcome</span>
+              <span>Open Portfolio</span>
             </div>
           </div>
         </div>
@@ -103,8 +124,6 @@ export const setProgress = (setLoading: (value: number) => void) => {
     } else {
       clearInterval(interval);
       interval = setInterval(() => {
-        percent = percent + Math.round(Math.random());
-        setLoading(percent);
         if (percent > 91) {
           clearInterval(interval);
         }

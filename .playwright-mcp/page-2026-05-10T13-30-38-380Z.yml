@@ -1,0 +1,21 @@
+- generic [ref=e2]:
+  - link "Aaqib Abbas" [ref=e4] [cursor=pointer]:
+    - /url: /#
+  - generic [ref=e5]:
+    - generic [ref=e7]:
+      - generic [ref=e9]:
+        - generic [ref=e10]: Senior SDET
+        - generic [ref=e11]: QA Automation Architect
+        - generic [ref=e12]: CI/CD Setup
+        - generic [ref=e13]: AI-Assisted Testing
+      - generic [ref=e14]:
+        - generic [ref=e15]: Senior SDET
+        - generic [ref=e16]: QA Automation Architect
+        - generic [ref=e17]: CI/CD Setup
+        - generic [ref=e18]: AI-Assisted Testing
+    - generic [ref=e20]:
+      - generic [ref=e23]:
+        - text: Loading
+        - generic [ref=e24]: 0%
+      - generic [ref=e25]: Open Portfolio
+  - main

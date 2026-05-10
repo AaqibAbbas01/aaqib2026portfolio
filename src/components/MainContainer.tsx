@@ -8,19 +8,25 @@ import Navbar from "./Navbar";
 import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
+import { useLoading } from "../context/LoadingProvider";
 import setSplitText from "./utils/splitText";
 
 const TechStack = lazy(() => import("./TechStack"));
 
 const MainContainer = ({ children }: PropsWithChildren) => {
+  const { isLoading, setLoading } = useLoading();
   const [isDesktopView, setIsDesktopView] = useState<boolean>(
     window.innerWidth > 1024
+  );
+  const [showCharacter, setShowCharacter] = useState<boolean>(
+    window.innerWidth > 820
   );
 
   useEffect(() => {
     const resizeHandler = () => {
       setSplitText();
       setIsDesktopView(window.innerWidth > 1024);
+      setShowCharacter(window.innerWidth > 820);
     };
     resizeHandler();
     window.addEventListener("resize", resizeHandler);
@@ -29,16 +35,22 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     };
   }, [isDesktopView]);
 
+  useEffect(() => {
+    if (!showCharacter && isLoading) {
+      setLoading(100);
+    }
+  }, [showCharacter, isLoading, setLoading]);
+
   return (
     <div className="container-main">
       <Cursor />
       <Navbar />
       <SocialIcons />
-      {isDesktopView && children}
+      {isDesktopView && showCharacter && children}
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <div className="container-main">
-            <Landing>{!isDesktopView && children}</Landing>
+            <Landing>{!isDesktopView && showCharacter && children}</Landing>
             <About />
             <WhatIDo />
             <Career />

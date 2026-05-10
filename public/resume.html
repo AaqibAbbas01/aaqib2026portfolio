@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaqib Abbas - Senior SDET Resume</title>
+  <style>
+    :root {
+      --bg: #0b080c;
+      --panel: #121019;
+      --panel-2: #181422;
+      --text: #f4efff;
+      --muted: #bfb9cb;
+      --line: rgba(255, 255, 255, 0.1);
+      --accent: #c2a4ff;
+      --accent-2: #88e2d0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Geist, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(194, 164, 255, 0.14), transparent 32%),
+        radial-gradient(circle at top right, rgba(136, 226, 208, 0.08), transparent 22%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .resume {
+      width: min(1120px, calc(100% - 32px));
+      margin: 28px auto 48px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 28px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02)),
+        linear-gradient(135deg, rgba(18, 16, 25, 0.96), rgba(14, 11, 19, 0.92));
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent-2);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 7vw, 72px);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+    }
+
+    .headline {
+      margin: 14px 0 0;
+      color: var(--accent);
+      font-size: 21px;
+      font-weight: 600;
+    }
+
+    .summary {
+      margin: 22px 0 0;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .contact {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .contact strong {
+      display: block;
+      color: #fff;
+      margin-bottom: 3px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .stat {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+    }
+
+    .stat strong {
+      display: block;
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      margin-top: 22px;
+    }
+
+    .panel {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.02)),
+        linear-gradient(135deg, rgba(18, 16, 25, 0.94), rgba(12, 10, 18, 0.9));
+      box-shadow: 0 22px 70px rgba(0, 0, 0, 0.22);
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      color: var(--accent-2);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      padding: 8px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .note,
+    .list li,
+    .entry p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .list li + li {
+      margin-top: 10px;
+    }
+
+    .entry + .entry {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .entry-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .entry h3 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .company {
+      margin-top: 8px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .date {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .projects {
+      display: grid;
+      gap: 14px;
+    }
+
+    .project {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .project strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #fff;
+      font-size: 17px;
+    }
+
+    .print-note {
+      margin: 18px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .layout,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      .panel {
+        padding: 22px;
+      }
+
+      .entry-head {
+        grid-template-columns: 1fr;
+      }
+
+      .date {
+        width: fit-content;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #111;
+      }
+
+      .resume {
+        width: 100%;
+        margin: 0;
+      }
+
+      .hero,
+      .panel,
+      .contact,
+      .stat,
+      .project {
+        box-shadow: none;
+        background: #fff;
+        color: #111;
+      }
+
+      .print-note {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="resume">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Senior SDET | Automation Architect | CI/CD Setup</p>
+        <h1>Aaqib Abbas</h1>
+        <p class="headline">Software Development Engineer in Test 3</p>
+        <p class="summary">
+          Senior QA and automation engineer with 11 years of overall experience,
+          including 7 years relevant to QA and 5 years in automation. Built 3
+          automation frameworks from scratch and set up CI/CD quality gates for
+          web, API, mobile, and database testing across SaaS, logistics,
+          hospitality, e-commerce, and enterprise products.
+        </p>
+      </div>
+      <address class="contact">
+        <div><strong>Phone</strong>+91 8178199664</div>
+        <div><strong>WhatsApp</strong><a href="https://wa.me/918178199664?text=Hi%20Aaqib%2C%20I%20have%20an%20enquiry.">wa.me/918178199664</a></div>
+        <div><strong>Email</strong><a href="mailto:aaqibabbas92777@gmail.com">aaqibabbas92777@gmail.com</a></div>
+        <div><strong>GitHub</strong><a href="https://github.com/AaqibAbbas01">github.com/AaqibAbbas01</a></div>
+        <div><strong>LinkedIn</strong><a href="https://www.linkedin.com/in/aaqib-a-94373322b/">linkedin.com/in/aaqib-a-94373322b</a></div>
+        <div><strong>Portfolio</strong><a href="https://aaqib-ai.vercel.app/">aaqib-ai.vercel.app</a></div>
+        <div><strong>Location</strong>New Delhi, India</div>
+      </address>
+    </section>
+
+    <section class="stats" aria-label="Key resume metrics">
+      <div class="stat"><strong>11</strong><span>Years overall experience</span></div>
+      <div class="stat"><strong>7</strong><span>Years relevant to QA</span></div>
+      <div class="stat"><strong>5</strong><span>Years in automation</span></div>
+      <div class="stat"><strong>3</strong><span>Frameworks built from scratch</span></div>
+      <div class="stat"><strong>CI/CD</strong><span>Pipeline setup and quality gates</span></div>
+    </section>
+
+    <div class="layout">
+      <aside class="panel">
+        <section>
+          <h2>Core Automation</h2>
+          <div class="tags">
+            <span class="tag">Playwright</span>
+            <span class="tag">Cypress</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Appium</span>
+            <span class="tag">Selenium</span>
+            <span class="tag">Jenkins</span>
+            <span class="tag">CI/CD Setup</span>
+            <span class="tag">Postman</span>
+            <span class="tag">BDD/Cucumber</span>
+          </div>
+        </section>
+
+        <section>
+          <h2>Platforms & Data</h2>
+          <div class="tags">
+            <span class="tag">GitHub Actions</span>
+            <span class="tag">Docker</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">SAP HANA</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">GCP</span>
+            <span class="tag">ELK Stack</span>
+            <span class="tag">Kibana</span>
+          </div>
+        </section>
+
+        <section>
+          <h2>Strengths</h2>
+          <ul class="list">
+            <li>Framework engineering for UI, API, mobile, and database testing.</li>
+            <li>CI/CD setup with Jenkins and GitHub Actions quality gates.</li>
+            <li>AI-assisted testing workflows with Claude Code, Codex, Cursor, and MCP servers.</li>
+            <li>Release readiness across smoke, sanity, regression, integration, and end-to-end coverage.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Education</h2>
+          <p class="note"><strong>B.Tech, Electrical Engineering</strong><br />Delhi Technological University, Delhi<br />Aug 2016 - May 2020</p>
+          <p class="note"><strong>Diploma, Electrical Engineering</strong><br />G.B. Pant Institute of Technology, Delhi<br />Aug 2012 - May 2015</p>
+        </section>
+      </aside>
+
+      <section class="panel">
+        <section>
+          <h2>Experience</h2>
+
+          <article class="entry">
+            <div class="entry-head">
+              <div>
+                <h3>Software Development Engineer in Test 3</h3>
+                <div class="company">Quarks | Client: Autodesk</div>
+              </div>
+              <div class="date">Dec 2025 - Present</div>
+            </div>
+            <p>Leading QA automation initiatives with Playwright, Cypress, TypeScript, API validation, CI/CD setup, and MCP-assisted workflows for faster and more reliable releases.</p>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <div>
+                <h3>SDET II</h3>
+                <div class="company">HighLevel</div>
+              </div>
+              <div class="date">Nov 2024 - Dec 2025</div>
+            </div>
+            <p>Designed Playwright UI and API automation in TypeScript, integrated Jenkins and GitHub Actions pipelines, and debugged production-like issues using Firebase, MongoDB, GCP, and ELK.</p>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <div>
+                <h3>Senior Automation Engineer</h3>
+                <div class="company">fleetx.io</div>
+              </div>
+              <div class="date">Feb 2024 - Nov 2024</div>
+            </div>
+            <p>Owned ERP, FMS, and TMS automation end to end, covering Playwright, API validation, database checks, Docker execution, Jenkins, and reporting dashboards.</p>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <div>
+                <h3>Automation Engineer</h3>
+                <div class="company">Shiprocket</div>
+              </div>
+              <div class="date">Jun 2023 - Feb 2024</div>
+            </div>
+            <p>Delivered automation and release-quality coverage for logistics and e-commerce workflows using Postman API, Selenium, Mocha, Chai, Jenkins, and ELK-based debugging.</p>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <div>
+                <h3>Quality Assurance Engineer</h3>
+                <div class="company">RedDoorz</div>
+              </div>
+              <div class="date">Jun 2022 - May 2023</div>
+            </div>
+            <p>Built Selenium and BDD automation with Jenkins CI and validated finance and platform data through SAP HANA, MySQL, SQL, DBeaver, and Postman checks.</p>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <div>
+                <h3>Assistant Officer</h3>
+                <div class="company">Tata Power-DDL</div>
+              </div>
+              <div class="date">Jun 2015 - Apr 2022</div>
+            </div>
+            <p>Started in meter testing and later transitioned into smart meter and utility application validation, covering data accuracy, UI checks, integration workflows, Jira-based issue tracking, and operational reliability.</p>
+          </article>
+
+        </section>
+
+        <section style="margin-top: 28px;">
+          <h2>Selected Projects</h2>
+          <div class="projects">
+            <div class="project">
+              <strong>Autodesk Automation Platform</strong>
+              Playwright, Cypress, TypeScript, CI/CD, MCP servers, and AI-assisted regression design for enterprise product quality.
+            </div>
+            <div class="project">
+              <strong>Custom Objects Automation</strong>
+              Playwright and Postman automation integrated with Jenkins and GitHub Actions for SaaS release confidence.
+            </div>
+            <div class="project">
+              <strong>Appium MCP Server</strong>
+              Mobile automation tooling that combines Appium with MCP-based orchestration for AI-assisted workflows.
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+  <p class="print-note">Open this page in the browser and use Print → Save as PDF for a clean PDF export.</p>
+</body>
+</html>

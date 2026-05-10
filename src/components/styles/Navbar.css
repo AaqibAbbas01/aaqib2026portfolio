@@ -45,6 +45,26 @@
   font-size: 14px;
   letter-spacing: 0.2px;
 }
+@media only screen and (max-width: 640px) {
+  .header {
+    align-items: flex-start;
+    padding: 16px 0px;
+  }
+
+  .header ul {
+    max-width: 58%;
+    row-gap: 6px;
+    font-size: 11px;
+  }
+
+  .header ul li {
+    letter-spacing: 0.08em;
+  }
+
+  .navbar-title {
+    font-size: 15px;
+  }
+}
 @media only screen and (min-width: 500px) {
   .header {
     padding: 20px 0px;

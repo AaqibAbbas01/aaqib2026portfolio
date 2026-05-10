@@ -87,24 +87,26 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
 
             <div className="what-content-in">
-              <h3>DEVELOP</h3>
-              <h4>Description</h4>
+              <h3>TEST AUTOMATION</h3>
+              <h4>Framework Engineering</h4>
               <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas
-                quia aliquid laboriosam ducimus sit molestiae.
+                5 years in automation focused on scalable web, API, mobile,
+                and database testing, with 3 frameworks built from scratch and
+                CI/CD setup for reliable release pipelines.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">JavaScript</div>
+                <div className="what-tags">Playwright</div>
+                <div className="what-tags">Cypress</div>
                 <div className="what-tags">TypeScript</div>
-                <div className="what-tags">Three.js</div>
-                <div className="what-tags">React</div>
-                <div className="what-tags">Css</div>
-                <div className="what-tags">Node.js</div>
-                <div className="what-tags">Next.js</div>
-                <div className="what-tags">Express.js</div>
-                <div className="what-tags">PHP</div>
-                <div className="what-tags">MySql</div>
+                <div className="what-tags">Appium</div>
+                <div className="what-tags">Selenium</div>
+                <div className="what-tags">Jenkins</div>
+                <div className="what-tags">GitHub Actions</div>
+                <div className="what-tags">CI/CD Setup</div>
+                <div className="what-tags">Docker</div>
+                <div className="what-tags">Postman</div>
+                <div className="what-tags">BDD/Cucumber</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -128,22 +130,22 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>DESIGN</h3>
-              <h4>Description</h4>
+              <h3>AI TESTING</h3>
+              <h4>AI-Assisted QA</h4>
               <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas
-                quia aliquid laboriosam ducimus sit molestiae
+                Leveraging AI agents and MCP servers to accelerate test design,
+                debugging, locator strategy, and regression coverage.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Blender</div>
-                <div className="what-tags">Zbrush</div>
-                <div className="what-tags">UI Design</div>
-                <div className="what-tags">Motion</div>
-                <div className="what-tags">Rigging</div>
-                <div className="what-tags">3D Animation</div>
-                <div className="what-tags">Character Design</div>
-                <div className="what-tags">Modelling</div>
+                <div className="what-tags">Claude Code</div>
+                <div className="what-tags">Codex</div>
+                <div className="what-tags">Cursor</div>
+                <div className="what-tags">MCP Servers</div>
+                <div className="what-tags">Playwright MCP</div>
+                <div className="what-tags">Appium MCP</div>
+                <div className="what-tags">ELK Stack</div>
+                <div className="what-tags">MongoDB</div>
               </div>
               <div className="what-arrow"></div>
             </div>

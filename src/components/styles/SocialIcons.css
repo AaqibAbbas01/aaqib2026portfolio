@@ -1,74 +1,111 @@
 .icons-section {
   position: fixed;
-  max-width: var(--cMaxWidth);
-  width: var(--cWidth);
-  bottom: 0;
-  z-index: 99;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  z-index: 30;
+  pointer-events: none;
 }
 .social-icons {
   position: absolute;
-  left: -20px;
-  bottom: 20px;
+  left: 28px;
+  bottom: 0;
   display: none;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   z-index: 999;
-  padding: 10px;
-}
-.social-icons:hover {
-  transition: 0.3s;
-  color: var(--backgroundColor);
-}
-.social-icons a:hover {
-  color: var(--backgroundColor);
-  /* transform: scale(1.2); */
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  background: rgba(10, 8, 14, 0.72);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(18px);
+  pointer-events: auto;
 }
 .social-icons span {
-  width: 50px;
-  height: 50px;
+  width: auto;
+  height: auto;
   position: relative;
   display: flex;
 }
 .social-icons a {
-  --siLeft: 50%;
-  --siTop: 50%;
-  position: absolute;
-  left: var(--siLeft, 50%);
-  top: var(--siTop, 50%);
-  transform: translate(-50%, -50%);
+  position: relative;
   display: flex;
-  font-size: 23px;
-  will-change: left, top;
-  transition: transform 0.3s ease-out;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-size: 22px;
+  color: #f2eff9;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s ease, background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+.social-icons a:hover {
+  transform: translateY(-4px);
+  color: #fff;
+  background: rgba(194, 164, 255, 0.16);
+  border-color: rgba(194, 164, 255, 0.45);
 }
 .resume-button {
+  width: auto;
+}
+.floating-actions {
   position: absolute;
+  right: 28px;
+  bottom: 0;
   z-index: 99;
   display: flex;
-  gap: 5px;
-  bottom: 40px;
-  right: 0;
-  width: auto;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+}
+.resume-button,
+.whatsapp-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   text-wrap: nowrap;
-  letter-spacing: 4px;
-  font-size: 15px;
-  line-height: 15px;
+  letter-spacing: 0.22em;
+  font-size: 13px;
+  line-height: 1;
   font-weight: 600;
-  color: #5e5e5e;
+  color: #d4cfe0;
   cursor: pointer;
-  transition: 0.5s;
-  transform-origin: left bottom;
-  transform: translateX(100%) rotateZ(-90deg);
+  transition: transform 0.25s ease, background-color 0.25s ease,
+    border-color 0.25s ease;
+  padding: 14px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(10, 8, 14, 0.72);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(18px);
+}
+.resume-button:hover,
+.whatsapp-button:hover {
+  color: #fff;
+  transform: translateY(-4px);
 }
 .resume-button:hover {
-  color: #fff;
+  background: rgba(194, 164, 255, 0.14);
+  border-color: rgba(194, 164, 255, 0.45);
 }
-div.resume-button span {
+.whatsapp-button {
+  color: #dcffe8;
+  background: rgba(10, 24, 16, 0.82);
+  border-color: rgba(91, 255, 157, 0.16);
+  display: none;
+}
+.whatsapp-button:hover {
+  background: rgba(37, 211, 102, 0.18);
+  border-color: rgba(37, 211, 102, 0.42);
+}
+.resume-button span,
+.whatsapp-button span {
   color: #fff;
-  font-size: 17px;
-  margin-top: -1px;
+  font-size: 18px;
   display: flex;
   align-items: center;
 }
@@ -84,20 +121,50 @@ div.resume-button span {
 @media only screen and (min-width: 900px) {
   .social-icons {
     display: flex;
-    gap: 20px;
-  }
-  .social-icons a {
-    font-size: 28px;
   }
 }
-@media only screen and (min-width: 768px) {
-  .resume-button {
-    transform: none;
-    font-size: 20px;
-    line-height: 20px;
+
+@media only screen and (max-width: 768px) {
+  .icons-section {
+    bottom: 20px;
   }
-  div.resume-button span {
-    font-size: 23px;
-    margin-top: -1.5px;
+
+  .resume-button {
+    padding: 12px 15px;
+    letter-spacing: 0.16em;
+    font-size: 12px;
+  }
+
+  .whatsapp-button {
+    display: flex;
+    padding: 12px 15px;
+    letter-spacing: 0.16em;
+    font-size: 12px;
+  }
+
+  .floating-actions {
+    right: 16px;
+    gap: 8px;
+  }
+
+  .social-icons {
+    left: 16px;
+  }
+}
+
+@media only screen and (max-width: 520px) {
+  .floating-actions {
+    left: 16px;
+    right: 16px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resume-button,
+  .whatsapp-button {
+    justify-content: center;
+    padding: 12px 10px;
+    letter-spacing: 0.14em;
+    font-size: 11px;
   }
 }

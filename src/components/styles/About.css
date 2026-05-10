@@ -12,7 +12,7 @@
 .about-me {
   padding: 50px 0px;
   padding-bottom: 0;
-  width: 500px;
+  width: 720px;
   max-width: calc(100% - 15px);
 }
 .about-me h3 {
@@ -30,6 +30,42 @@
   letter-spacing: 1px;
 }
 
+.about-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.about-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)),
+    linear-gradient(135deg, rgba(15, 12, 22, 0.94), rgba(19, 16, 28, 0.88));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+}
+
+.about-highlight-value {
+  color: #f4f0ff;
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.about-highlight-label {
+  color: #bdb7c8;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 @media only screen and (min-width: 600px) {
   .about-section {
     justify-content: center;
@@ -37,7 +73,7 @@
 }
 @media only screen and (min-width: 768px) {
   .about-me {
-    width: 500px;
+    width: 720px;
     max-width: calc(100% - 70px);
     transform: translateY(0%);
   }
@@ -56,16 +92,40 @@
   }
   .about-me {
     padding: 0px;
-    width: 50%;
+    width: 56%;
   }
   .about-me p {
-    font-size: 1.9vw;
-    line-height: 2.3vw;
+    font-size: 1.65vw;
+    line-height: 2vw;
+  }
+  .about-highlight-value {
+    font-size: 2.1vw;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .about-me p {
+    font-size: 26px;
+    line-height: 31px;
+  }
+  .about-highlights {
+    grid-template-columns: 1fr;
+  }
+}
+@media only screen and (max-width: 480px) {
+  .about-me p {
+    font-size: 22px;
+    line-height: 28px;
+  }
+  .about-highlight {
+    padding: 16px 18px;
   }
 }
 @media only screen and (min-width: 1950px) {
   .about-me p {
     font-size: 2.5rem;
     line-height: 2.7rem;
+  }
+  .about-highlight-value {
+    font-size: 2.7rem;
   }
 }
